@@ -62,12 +62,11 @@ func (c *Client) call(ctx context.Context) error {
 	if c.latency <= 0 {
 		return nil
 	}
-	inner := context.TODO()
 	timer := time.NewTimer(c.latency)
 	defer timer.Stop()
 	select {
-	case <-inner.Done():
-		return inner.Err()
+	case <-ctx.Done():
+		return ctx.Err()
 	case <-timer.C:
 		return nil
 	}
